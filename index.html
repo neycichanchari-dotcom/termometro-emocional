@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#1e1b4b" />
-  <title>Mi Espacio de Emociones</title>
+  <title>Ánimo · Espacio Emocional</title>
   <style>
     :root {
-      --bg: #f5f3ff;
+      --bg: #f4f3ff;
       --card: #ffffff;
-      --text: #1e1b4b;
-      --muted: #6b7280;
-      --accent: #7c3aed;
-      --border: #e5e7eb;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #5b21b6;
+      --accent-2: #7c3aed;
+      --border: #e4e4e7;
     }
 
     * {
@@ -32,21 +34,12 @@
       transition: background 0.35s ease;
     }
 
-    body.estado-alegre {
-      background: #fff1f2;
-    }
-
-    body.estado-triste {
-      background: #eff6ff;
-    }
-
-    body.estado-cansado {
-      background: #f3f4f6;
-    }
-
-    body.estado-calma {
-      background: #ecfdf5;
-    }
+    body.estado-alegre { background: #fff1f2; }
+    body.estado-triste { background: #eff6ff; }
+    body.estado-cansado { background: #f4f4f5; }
+    body.estado-calma { background: #ecfdf5; }
+    body.estado-estres { background: #fffbeb; }
+    body.estado-motivado { background: #f5f3ff; }
 
     .app {
       width: 100%;
@@ -57,22 +50,37 @@
     }
 
     .header {
-      background: #1e1b4b;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
       color: #fff;
-      padding: 16px 18px;
-      border-radius: 18px;
-      box-shadow: 0 6px 16px rgba(30, 27, 75, 0.16);
+      padding: 18px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(30, 27, 75, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .header h1 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
+      font-weight: 800;
     }
 
     .header p {
-      margin: 4px 0 0;
-      font-size: 0.84rem;
-      color: #ddd6fe;
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: #c7d2fe;
+    }
+
+    .badge-pro {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
     }
 
     .stage {
@@ -80,7 +88,7 @@
       border-radius: 20px;
       padding: 22px 18px;
       text-align: center;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+      box-shadow: 0 4px 14px rgba(24, 24, 27, 0.06);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -88,13 +96,13 @@
     }
 
     .visual-box {
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.4rem;
+      font-size: 3.3rem;
       background: #f5f3ff;
       user-select: none;
     }
@@ -111,7 +119,7 @@
 
     .agotado {
       animation: cabecear 2.8s infinite ease-in-out;
-      background: #e5e7eb;
+      background: #e4e4e7;
     }
 
     .calma {
@@ -119,11 +127,26 @@
       background: #d1fae5;
     }
 
+    .pulso-suave {
+      animation: latidoLento 2s infinite ease-in-out;
+      background: #fef3c7;
+    }
+
+    .impulso {
+      animation: palpitar 1.3s infinite ease-in-out;
+      background: #ede9fe;
+    }
+
     @keyframes palpitar {
       0%, 100% { transform: scale(1); }
       25% { transform: scale(1.18); }
       50% { transform: scale(0.96); }
       75% { transform: scale(1.14); }
+    }
+
+    @keyframes latidoLento {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
     }
 
     @keyframes flotarSuave {
@@ -143,30 +166,47 @@
 
     .estado-titulo {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
     }
 
     .estado-mensaje {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.45;
       max-width: 34ch;
+    }
+
+    .sugerencia-box {
+      width: 100%;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text);
+      text-align: left;
     }
 
     .card {
       background: var(--card);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.05);
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     .section-title {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--muted);
@@ -176,22 +216,22 @@
     .emociones-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .emo-btn {
       border: 1.5px solid var(--border);
       background: #fafafa;
       border-radius: 14px;
-      padding: 13px 10px;
-      font-size: 0.94rem;
+      padding: 12px 10px;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -200,48 +240,73 @@
     }
 
     .emo-btn.activa {
-      border-color: var(--accent);
+      border-color: var(--accent-2);
       background: #f5f3ff;
     }
 
     input {
       width: 100%;
-      padding: 11px 12px;
-      font-size: 0.95rem;
+      padding: 12px;
+      font-size: 0.94rem;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       outline: none;
     }
 
     input:focus {
-      border-color: var(--accent);
+      border-color: var(--accent-2);
     }
 
     .btn-guardar {
-      padding: 12px;
+      padding: 13px;
       border: none;
       border-radius: 12px;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .resumen-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: #f4f4f5;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
     }
 
     .historial {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 180px;
+      max-height: 200px;
       overflow-y: auto;
     }
 
     .item-hist {
       font-size: 0.85rem;
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fafafa;
+      border: 1px solid #e4e4e7;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -256,23 +321,31 @@
 <body>
   <div class="app">
     <div class="header">
-      <h1>Mi Termómetro Emocional</h1>
-      <p>¿Cómo te sientes en este momento?</p>
+      <div>
+        <h1>Ánimo · Espacio Emocional</h1>
+        <p>Registro diario de cómo te sientes</p>
+      </div>
+      <div class="badge-pro">APP V1.1</div>
     </div>
 
     <div class="stage">
-      <div class="visual-box latido" id="visualBox">💖</div>
+      <div class="visual-box latido" id="visualBox">💓</div>
       <h2 class="estado-titulo" id="estadoTitulo">Súper alegre</h2>
-      <p class="estado-mensaje" id="estadoMensaje">¡Qué bonito sentir ese impulso y esa alegría! Disfruta este momento.</p>
+      <p class="estado-mensaje" id="estadoMensaje">¡Qué lindo sentir el corazón latiendo con alegría! Disfruta este momento.</p>
+      <div class="sugerencia-box" id="sugerenciaBox">
+        <strong>Paso sugerido:</strong> Comparte o anota qué provocó esta alegría para recordarlo en días pesados.
+      </div>
     </div>
 
     <div class="card">
-      <div class="section-title">Elige tu emoción</div>
+      <div class="section-title">1. Selecciona tu emoción</div>
       <div class="emociones-grid">
-        <button type="button" class="emo-btn activa" data-emo="alegre">💖 Súper alegre</button>
+        <button type="button" class="emo-btn activa" data-emo="alegre">💓 Súper alegre</button>
         <button type="button" class="emo-btn" data-emo="triste">🌧️ Triste</button>
         <button type="button" class="emo-btn" data-emo="cansado">🪫 Agotado/a</button>
         <button type="button" class="emo-btn" data-emo="calma">🌿 Tranquilo/a</button>
+        <button type="button" class="emo-btn" data-emo="estres">⚡ Estresado/a</button>
+        <button type="button" class="emo-btn" data-emo="motivado">🚀 Motivado/a</button>
       </div>
 
       <input id="notaInput" type="text" placeholder="Nota corta (opcional): ¿qué pasó hoy?" />
@@ -280,7 +353,11 @@
     </div>
 
     <div class="card">
-      <div class="section-title">Registros recientes</div>
+      <div class="card-head">
+        <div class="section-title">2. Tu historial</div>
+        <button type="button" class="btn-link" id="btnLimpiarHist">Borrar todo</button>
+      </div>
+      <div class="resumen-bar" id="resumenBar"></div>
       <div class="historial" id="historial"></div>
     </div>
   </div>
@@ -292,28 +369,48 @@
         claseAnim: "latido",
         claseBody: "estado-alegre",
         titulo: "Súper alegre",
-        mensaje: "¡Qué lindo sentir el corazón latiendo con alegría! Guarda esta energía buena."
+        mensaje: "¡Qué lindo sentir el corazón latiendo con alegría! Guarda esta energía buena.",
+        sugerencia: "Anota qué salió bien hoy para reconocer qué te hace bien."
       },
       triste: {
         icono: "🌧️",
         claseAnim: "suspiro",
         claseBody: "estado-triste",
         titulo: "Día triste",
-        mensaje: "Está bien sentirse triste a veces. Respira despacio y date un trato amable hoy."
+        mensaje: "Está bien sentirse triste a veces. Respira despacio y date un trato amable hoy.",
+        sugerencia: "No tienes que resolver todo hoy; toma un vaso de agua y haz una pausa."
       },
       cansado: {
         icono: "🪫",
         claseAnim: "agotado",
         claseBody: "estado-cansado",
         titulo: "Agotado / cansado",
-        mensaje: "Has estado cargando mucho. Si puedes, baja el ritmo y descansa un rato."
+        mensaje: "Has estado cargando mucho. Si puedes, baja el ritmo y descansa un rato.",
+        sugerencia: "Deja para después lo que no sea urgente y prioriza descansar."
       },
       calma: {
         icono: "🌿",
         claseAnim: "calma",
         claseBody: "estado-calma",
         titulo: "Tranquilo / en calma",
-        mensaje: "Un momento de paz y equilibrio también suma mucho."
+        mensaje: "Un momento de paz y equilibrio también suma mucho.",
+        sugerencia: "Aprovecha esta claridad para avanzar en una tarea corta."
+      },
+      estres: {
+        icono: "⚡",
+        claseAnim: "pulso-suave",
+        claseBody: "estado-estres",
+        titulo: "Estresado / saturado",
+        mensaje: "Cuando hay demasiada presión a la vez, ordenar una cosa a la vez ayuda.",
+        sugerencia: "Elige solo 1 prioridad para los próximos 30 minutos."
+      },
+      motivado: {
+        icono: "🚀",
+        claseAnim: "impulso",
+        claseBody: "estado-motivado",
+        titulo: "Motivado / con impulso",
+        mensaje: "Tienes empuje hoy; canalízalo en algo que realmente te acerque a tus metas.",
+        sugerencia: "Define el primer paso concreto antes de que pase el impulso."
       }
     };
 
@@ -322,10 +419,12 @@
     const visualBox = document.getElementById("visualBox");
     const estadoTitulo = document.getElementById("estadoTitulo");
     const estadoMensaje = document.getElementById("estadoMensaje");
+    const sugerenciaBox = document.getElementById("sugerenciaBox");
     const notaInput = document.getElementById("notaInput");
     const historialEl = document.getElementById("historial");
+    const resumenBar = document.getElementById("resumenBar");
 
-    function aplicarEmocion(clave, guardarAutomatico = false) {
+    function aplicarEmocion(clave) {
       const info = datosEmociones[clave] || datosEmociones.alegre;
       emocionActual = clave;
 
@@ -334,14 +433,11 @@
       visualBox.textContent = info.icono;
       estadoTitulo.textContent = info.titulo;
       estadoMensaje.textContent = info.mensaje;
+      sugerenciaBox.innerHTML = `<strong>Paso sugerido:</strong> ${info.sugerencia}`;
 
       document.querySelectorAll(".emo-btn").forEach((btn) => {
         btn.classList.toggle("activa", btn.dataset.emo === clave);
       });
-
-      if (guardarAutomatico) {
-        agregarAlHistorial(info.titulo, notaInput.value.trim());
-      }
     }
 
     function obtenerHistorial() {
@@ -352,14 +448,35 @@
       }
     }
 
+    function renderResumen(lista) {
+      resumenBar.innerHTML = `<span class="pill">Total registros: ${lista.length}</span>`;
+      if (!lista.length) return;
+
+      const conteo = {};
+      lista.forEach((item) => {
+        conteo[item.titulo] = (conteo[item.titulo] || 0) + 1;
+      });
+
+      const top = Object.entries(conteo).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      top.forEach(([nombre, cant]) => {
+        const pill = document.createElement("span");
+        pill.className = "pill";
+        pill.textContent = `${nombre}: ${cant}`;
+        resumenBar.appendChild(pill);
+      });
+    }
+
     function renderHistorial() {
       const lista = obtenerHistorial();
+      renderResumen(lista);
+
       if (!lista.length) {
         historialEl.innerHTML = "<div class='item-hist'><span>Aún no hay registros guardados.</span></div>";
         return;
       }
+
       historialEl.innerHTML = lista
-        .slice(0, 8)
+        .slice(0, 12)
         .map(
           (item) => `
           <div class="item-hist">
@@ -373,15 +490,18 @@
     function agregarAlHistorial(titulo, nota) {
       const lista = obtenerHistorial();
       const ahora = new Date();
-      const fechaTexto = ahora.toLocaleDateString("es-PE") + " · " + ahora.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+      const fechaTexto =
+        ahora.toLocaleDateString("es-PE") +
+        " · " +
+        ahora.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
       lista.unshift({ titulo, nota, fecha: fechaTexto });
-      localStorage.setItem("historial_emociones", JSON.stringify(lista.slice(0, 30)));
+      localStorage.setItem("historial_emociones", JSON.stringify(lista.slice(0, 50)));
       renderHistorial();
     }
 
     document.querySelectorAll(".emo-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        aplicarEmocion(btn.dataset.emo, false);
+        aplicarEmocion(btn.dataset.emo);
       });
     });
 
@@ -391,7 +511,12 @@
       notaInput.value = "";
     });
 
-    aplicarEmocion("alegre", false);
+    document.getElementById("btnLimpiarHist").addEventListener("click", () => {
+      localStorage.removeItem("historial_emociones");
+      renderHistorial();
+    });
+
+    aplicarEmocion("alegre");
     renderHistorial();
   </script>
 </body>
