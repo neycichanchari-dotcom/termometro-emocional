@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <title>Mi Espacio de Emociones</title>
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --card: #ffffff;
+      --text: #1e1b4b;
+      --muted: #6b7280;
+      --accent: #7c3aed;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      transition: background 0.35s ease;
+    }
+
+    body.estado-alegre {
+      background: #fff1f2;
+    }
+
+    body.estado-triste {
+      background: #eff6ff;
+    }
+
+    body.estado-cansado {
+      background: #f3f4f6;
+    }
+
+    body.estado-calma {
+      background: #ecfdf5;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      background: #1e1b4b;
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(30, 27, 75, 0.16);
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: #ddd6fe;
+    }
+
+    .stage {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .visual-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      background: #f5f3ff;
+      user-select: none;
+    }
+
+    .latido {
+      animation: palpitar 1s infinite ease-in-out;
+      background: #ffe4e6;
+    }
+
+    .suspiro {
+      animation: flotarSuave 3.2s infinite ease-in-out;
+      background: #dbeafe;
+    }
+
+    .agotado {
+      animation: cabecear 2.8s infinite ease-in-out;
+      background: #e5e7eb;
+    }
+
+    .calma {
+      animation: respirar 4s infinite ease-in-out;
+      background: #d1fae5;
+    }
+
+    @keyframes palpitar {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      50% { transform: scale(0.96); }
+      75% { transform: scale(1.14); }
+    }
+
+    @keyframes flotarSuave {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+
+    @keyframes cabecear {
+      0%, 100% { transform: rotate(0deg) scale(0.98); }
+      50% { transform: rotate(-5deg) scale(0.95); }
+    }
+
+    @keyframes respirar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .estado-titulo {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .estado-mensaje {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.4;
+      max-width: 34ch;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .emociones-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .emo-btn {
+      border: 1.5px solid var(--border);
+      background: #fafafa;
+      border-radius: 14px;
+      padding: 13px 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .emo-btn:active {
+      transform: scale(0.97);
+    }
+
+    .emo-btn.activa {
+      border-color: var(--accent);
+      background: #f5f3ff;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-guardar {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .historial {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .item-hist {
+      font-size: 0.85rem;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .item-hist span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>Mi Termómetro Emocional</h1>
+      <p>¿Cómo te sientes en este momento?</p>
+    </div>
+
+    <div class="stage">
+      <div class="visual-box latido" id="visualBox">💖</div>
+      <h2 class="estado-titulo" id="estadoTitulo">Súper alegre</h2>
+      <p class="estado-mensaje" id="estadoMensaje">¡Qué bonito sentir ese impulso y esa alegría! Disfruta este momento.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Elige tu emoción</div>
+      <div class="emociones-grid">
+        <button type="button" class="emo-btn activa" data-emo="alegre">💖 Súper alegre</button>
+        <button type="button" class="emo-btn" data-emo="triste">🌧️ Triste</button>
+        <button type="button" class="emo-btn" data-emo="cansado">🪫 Agotado/a</button>
+        <button type="button" class="emo-btn" data-emo="calma">🌿 Tranquilo/a</button>
+      </div>
+
+      <input id="notaInput" type="text" placeholder="Nota corta (opcional): ¿qué pasó hoy?" />
+      <button type="button" class="btn-guardar" id="btnGuardar">Guardar registro</button>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Registros recientes</div>
+      <div class="historial" id="historial"></div>
+    </div>
+  </div>
+
+  <script>
+    const datosEmociones = {
+      alegre: {
+        icono: "💓",
+        claseAnim: "latido",
+        claseBody: "estado-alegre",
+        titulo: "Súper alegre",
+        mensaje: "¡Qué lindo sentir el corazón latiendo con alegría! Guarda esta energía buena."
+      },
+      triste: {
+        icono: "🌧️",
+        claseAnim: "suspiro",
+        claseBody: "estado-triste",
+        titulo: "Día triste",
+        mensaje: "Está bien sentirse triste a veces. Respira despacio y date un trato amable hoy."
+      },
+      cansado: {
+        icono: "🪫",
+        claseAnim: "agotado",
+        claseBody: "estado-cansado",
+        titulo: "Agotado / cansado",
+        mensaje: "Has estado cargando mucho. Si puedes, baja el ritmo y descansa un rato."
+      },
+      calma: {
+        icono: "🌿",
+        claseAnim: "calma",
+        claseBody: "estado-calma",
+        titulo: "Tranquilo / en calma",
+        mensaje: "Un momento de paz y equilibrio también suma mucho."
+      }
+    };
+
+    let emocionActual = "alegre";
+
+    const visualBox = document.getElementById("visualBox");
+    const estadoTitulo = document.getElementById("estadoTitulo");
+    const estadoMensaje = document.getElementById("estadoMensaje");
+    const notaInput = document.getElementById("notaInput");
+    const historialEl = document.getElementById("historial");
+
+    function aplicarEmocion(clave, guardarAutomatico = false) {
+      const info = datosEmociones[clave] || datosEmociones.alegre;
+      emocionActual = clave;
+
+      document.body.className = info.claseBody;
+      visualBox.className = "visual-box " + info.claseAnim;
+      visualBox.textContent = info.icono;
+      estadoTitulo.textContent = info.titulo;
+      estadoMensaje.textContent = info.mensaje;
+
+      document.querySelectorAll(".emo-btn").forEach((btn) => {
+        btn.classList.toggle("activa", btn.dataset.emo === clave);
+      });
+
+      if (guardarAutomatico) {
+        agregarAlHistorial(info.titulo, notaInput.value.trim());
+      }
+    }
+
+    function obtenerHistorial() {
+      try {
+        return JSON.parse(localStorage.getItem("historial_emociones") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function renderHistorial() {
+      const lista = obtenerHistorial();
+      if (!lista.length) {
+        historialEl.innerHTML = "<div class='item-hist'><span>Aún no hay registros guardados.</span></div>";
+        return;
+      }
+      historialEl.innerHTML = lista
+        .slice(0, 8)
+        .map(
+          (item) => `
+          <div class="item-hist">
+            <strong>${item.titulo}${item.nota ? " — " + item.nota : ""}</strong>
+            <span>${item.fecha}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    function agregarAlHistorial(titulo, nota) {
+      const lista = obtenerHistorial();
+      const ahora = new Date();
+      const fechaTexto = ahora.toLocaleDateString("es-PE") + " · " + ahora.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+      lista.unshift({ titulo, nota, fecha: fechaTexto });
+      localStorage.setItem("historial_emociones", JSON.stringify(lista.slice(0, 30)));
+      renderHistorial();
+    }
+
+    document.querySelectorAll(".emo-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        aplicarEmocion(btn.dataset.emo, false);
+      });
+    });
+
+    document.getElementById("btnGuardar").addEventListener("click", () => {
+      const info = datosEmociones[emocionActual];
+      agregarAlHistorial(info.titulo, notaInput.value.trim());
+      notaInput.value = "";
+    });
+
+    aplicarEmocion("alegre", false);
+    renderHistorial();
+  </script>
+</body>
+</html>
